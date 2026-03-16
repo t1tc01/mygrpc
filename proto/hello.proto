@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+package hello;
+
+option go_package = "mygrpc/gen";
+
+// Định nghĩa service
+service Greeter {
+  // Unary — 1 request, 1 response (ví dụ ban đầu)
+  rpc SayHello (HelloRequest) returns (HelloReply);
+
+  // Server streaming — 1 request, nhiều response
+  rpc SayHelloServerStream (HelloRequest) returns (stream HelloReply);
+
+  // Client streaming — nhiều request, 1 response
+  rpc SayHelloClientStream (stream HelloRequest) returns (HelloReply);
+
+  // Bidirectional streaming — nhiều request, nhiều response
+  rpc SayHelloBidiStream (stream HelloRequest) returns (stream HelloReply);
+}
+
+// Định nghĩa message (giống struct)
+message HelloRequest {
+  string name = 1;
+}
+
+message HelloReply {
+  string message = 1;
+}
